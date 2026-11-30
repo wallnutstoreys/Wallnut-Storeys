@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #bda381;
+  --color-teal: #2a4852;
+  --color-cream: #f6eddc;
+  --color-dark: #1a2f36;
+}
+
+:root {
+  --deep-teal: #2a4852;
+  --warm-gold: #bda381;
+  --cream: #f6eddc;
+  --white: #ffffff;
+  --dark: #1a2f36;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  /* Default bold for headings */
+}
+
+.font-serif {
+  font-family: var(--font-sans);
+  /* Force existing serif classes to use sans */
+}
+
+body {
+  @apply bg-dark text-white antialiased overflow-x-hidden;
+  font-family: var(--font-sans);
+}
+
+/* Custom Utilities */
+.text-gold {
+  color: var(--warm-gold);
+}
+
+.text-teal {
+  color: var(--deep-teal);
+}
+
+.text-dark {
+  color: var(--dark);
+}
+
+.bg-gold {
+  background-color: var(--warm-gold);
+}
+
+.bg-teal {
+  background-color: var(--deep-teal);
+}
+
+.bg-cream {
+  background-color: var(--cream);
+}
+
+/* Animation Classes */
+.clip-path-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.clip-path-reveal.active {
+  clip-path: inset(0 0 0 0);
+}
