@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wallnut Storeys – Website
 
-## Getting Started
+Website for **Wallnut Storeys**, an interior design, architecture and turnkey projects studio based in Gurugram, serving Delhi NCR, Agra and Chandigarh.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS v4 and Framer Motion.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in SMTP + optional analytics keys
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit things
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+|---|---|
+| Business details: email, phone, WhatsApp, hours, cities, social links, key numbers | `src/lib/site.ts` |
+| Projects (Ghar / Daftar): text, images, area, location | `src/data/projects.ts` |
+| Service pages: copy, inclusions, FAQs, meta titles | `src/data/services.ts` |
+| Page titles & descriptions | `export const metadata` at the top of each `src/app/**/page.tsx` |
+| Project images | `public/images/projects/` (use lowercase-hyphenated file names) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Adding a phone / WhatsApp number in `src/lib/site.ts` automatically shows the floating WhatsApp button, click-to-call links and adds the number to structured data.
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+```
+/                         Home
+/ghar                     Residential projects
+/ghar/[slug]              Residential project
+/daftar                   Commercial projects
+/daftar/[slug]            Commercial project
+/services                 Services overview
+/services/turnkey-interiors
+/services/new-home-interiors
+/services/home-renovation
+/services/architecture
+/about
+/contact
+/privacy-policy
+/terms
+/project/[slug]           Legacy URLs, permanently redirected to /ghar or /daftar
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO built in
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Server-rendered pages with unique title, description, canonical URL, Open Graph and Twitter cards
+- `sitemap.xml`, `robots.txt`, web manifest, favicons (`src/app`)
+- JSON-LD: InteriorDesigner / LocalBusiness (service-area, no street address), WebSite, BreadcrumbList, Service, FAQPage, CreativeWork (projects), ItemList
+- Microsoft Clarity (heatmaps & recordings, ID in `src/components/Analytics.tsx`)
+- GA4 (set `NEXT_PUBLIC_GA_ID`) with conversion events: `generate_lead`, `whatsapp_click`
+- Google Search Console verification (set `NEXT_PUBLIC_GSC_VERIFICATION`)
 
-## Deploy on Vercel
+## After deploying
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add the site to Google Search Console, verify, and submit `https://wallnutstoreys.com/sitemap.xml`.
+2. In GA4, mark `generate_lead` and `whatsapp_click` as key events.
+3. Link the website from the Google Business Profile and keep name, phone and email identical everywhere.
